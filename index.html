@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kalkulator Sederhana — Vanilla JS</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Kalkulator web sederhana menggunakan HTML, CSS, dan JavaScript murni. Tanpa backend, tanpa routing.">
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-title">Kalkulator Sederhana</h1>
+    <button id="aboutBtn" class="btn-about" aria-haspopup="dialog" aria-controls="aboutDialog" title="Tentang proyek">
+      ℹ️
+    </button>
+  </header>
+
+  <main>
+    <section class="calculator" aria-label="Kalkulator">
+      <div class="display" aria-live="polite" role="status">
+        <div id="subDisplay" class="display-sub" aria-hidden="true"></div>
+        <div id="mainDisplay" class="display-main">0</div>
+      </div>
+
+      <div class="keypad" role="group" aria-label="Tombol kalkulator">
+        <!-- Row 1 -->
+        <button class="key key--action" id="clearKey" data-action="clear" aria-label="Clear">AC</button>
+        <button class="key key--action" data-action="sign" aria-label="Ubah tanda plus minus">±</button>
+        <button class="key key--action" data-action="percent" aria-label="Persen">%</button>
+        <button class="key key--operator" data-operator="divide" aria-label="Bagi">÷</button>
+
+        <!-- Row 2 -->
+        <button class="key" data-digit="7">7</button>
+        <button class="key" data-digit="8">8</button>
+        <button class="key" data-digit="9">9</button>
+        <button class="key key--operator" data-operator="multiply" aria-label="Kali">×</button>
+
+        <!-- Row 3 -->
+        <button class="key" data-digit="4">4</button>
+        <button class="key" data-digit="5">5</button>
+        <button class="key" data-digit="6">6</button>
+        <button class="key key--operator" data-operator="subtract" aria-label="Kurang">−</button>
+
+        <!-- Row 4 -->
+        <button class="key" data-digit="1">1</button>
+        <button class="key" data-digit="2">2</button>
+        <button class="key" data-digit="3">3</button>
+        <button class="key key--operator" data-operator="add" aria-label="Tambah">+</button>
+
+        <!-- Row 5 -->
+        <button class="key key--zero" data-digit="0" aria-label="Nol">0</button>
+        <button class="key" data-action="decimal" aria-label="Desimal">.</button>
+        <button class="key key--equals" data-action="equals" aria-label="Sama dengan">=</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Static app • Vanilla JS • <span class="tag">No AI at runtime</span></small>
+  </footer>
+
+  <!-- About / Rubric Modal -->
+  <dialog id="aboutDialog" class="about-dialog" aria-label="Tentang Proyek">
+    <form method="dialog">
+      <h2>Project Overview</h2>
+      <p><strong>Tujuan:</strong> Membuat kalkulator web ringan untuk perhitungan sehari-hari
+        langsung di browser, tanpa backend.</p>
+      <p><strong>Latar Belakang:</strong> Aplikasi sederhana dengan interaksi UI dasar yang
+        mematuhi ketentuan “Simple Application”: vanilla JS, no backend, no routing.</p>
+      <p><strong>Pendekatan:</strong> Single-page statik; pengelolaan state kalkulator di
+        <code>script.js</code> (operand, operator, chaining), render ke display dengan penanganan
+        desimal, persentase, ±, C/AC, keyboard mapping.</p>
+
+      <h3>Technologies Used</h3>
+      <ul>
+        <li>HTML5 + CSS3 (Grid, responsive, focus state)</li>
+        <li>JavaScript murni (DOM, event delegation)</li>
+        <li>Static deployment (Netlify / Vercel / Firebase)</li>
+      </ul>
+
+      <h3>Features</h3>
+      <ul>
+        <li>Operasi dasar: + − × ÷, desimal, %, ±, C/AC, =</li>
+        <li>Perhitungan berantai (chained operations)</li>
+        <li>Penanganan floating-point & pembulatan wajar</li>
+        <li>Dukungan keyboard (0–9, ., + - * /, Enter, =, Backspace, Escape)</li>
+        <li>Aksesibilitas dasar: aria-live, label</li>
+      </ul>
+
+      <h3>AI Support Explanation</h3>
+      <p><strong>IBM Granite</strong> digunakan <em>hanya pada fase pengembangan</em>
+        (scaffolding, review/refactor komentar, checklist uji manual). Tidak ada dependensi atau
+        panggilan AI pada runtime/produk akhir.</p>
+
+      <div class="dialog-actions">
+        <button class="btn-close">Tutup</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
